@@ -27,7 +27,7 @@ class AlWathbaApp extends StatelessWidget {
             builder: (context, net, _) {
               return MaterialApp.router(
                 debugShowCheckedModeBanner: false,
-                title: 'Al Wathba App',
+                title: 'Al Wathba Stables',
                 theme: ThemeData(
                   useMaterial3: true,
                   scaffoldBackgroundColor: AppColors.scaffoldColor,
@@ -42,7 +42,7 @@ class AlWathbaApp extends StatelessWidget {
                       onRetry: () {},
                     );
                   }
-                  return routerChild!;
+                  return SafeArea(top: true, child: routerChild!);
                 },
               );
             },

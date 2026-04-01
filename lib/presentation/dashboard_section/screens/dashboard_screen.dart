@@ -126,7 +126,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             Spacing.heightB(5),
                             GestureDetector(
                               onTap: () {
-                                context.pushNamed(AlwathbaRouteNames.racesScreen,extra: 'RACE_FLAT');
+                                context.pushNamed(
+                                    AlwathbaRouteNames.racesScreen,
+                                    extra: 'RACE_FLAT');
                               },
                               child: RaceCard(
                                 title: 'FLAT RACE',
@@ -144,19 +146,22 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             ),
                             Spacing.heightB(5),
                             GestureDetector(
-                              onTap: () =>                                context.pushNamed(AlwathbaRouteNames.racesScreen,extra: 'RACE_ENDURANCE') ,
+                              onTap: () => context.pushNamed(
+                                  AlwathbaRouteNames.racesScreen,
+                                  extra: 'RACE_ENDURANCE'),
                               child: RaceCard(
                                 title: 'ENDURANCE RACE',
                                 totalRace:
                                     data.dashboard?.topData[0].totalEndurance ??
                                         0,
-                                winners:
-                                    data.dashboard?.topData[0].enduranceWinners ??
-                                        0,
-                                france:
-                                    data.dashboard?.topData[0].enduranceFrance ??
-                                        0,
-                                uae: data.dashboard?.topData[0].enduranceUAE ?? 0,
+                                winners: data.dashboard?.topData[0]
+                                        .enduranceWinners ??
+                                    0,
+                                france: data.dashboard?.topData[0]
+                                        .enduranceFrance ??
+                                    0,
+                                uae: data.dashboard?.topData[0].enduranceUAE ??
+                                    0,
                               ),
                             ),
                             SizedBox(height: 25.h),
@@ -172,35 +177,59 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               children: [
                                 Expanded(
                                   flex: 1,
-                                  child: StatCard(
-                                      title: '',
-                                      value:
-                                          '${data.dashboard?.semenCollection}',
-                                      color: Color(0xffF1E39B)),
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      context.pushNamed(AlwathbaRouteNames
+                                          .semenCollectionScreen);
+                                    },
+                                    child: StatCard(
+                                        title: '',
+                                        value:
+                                            '${data.dashboard?.semenCollection}',
+                                        color: Color(0xffF1E39B)),
+                                  ),
                                 ),
                                 Expanded(
                                   flex: 1,
-                                  child: StatCard(
-                                      title: '',
-                                      value:
-                                          '${data.dashboard?.semenSale ?? 0}',
-                                      color: Color(0xffE4C9F5)),
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      context.pushNamed(
+                                          AlwathbaRouteNames.semenSalesScreen);
+                                    },
+                                    child: StatCard(
+                                        title: '',
+                                        value:
+                                            '${data.dashboard?.semenSale ?? 0}',
+                                        color: Color(0xffE4C9F5)),
+                                  ),
                                 ),
                                 Expanded(
                                   flex: 1,
-                                  child: StatCard(
-                                      title: '',
-                                      value:
-                                          '${data.dashboard?.semenPurchase ?? 0}',
-                                      color: Color(0xffF1D3B3)),
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      context.pushNamed(AlwathbaRouteNames
+                                          .semenPurchaseScreen);
+                                    },
+                                    child: StatCard(
+                                        title: '',
+                                        value:
+                                            '${data.dashboard?.semenPurchase ?? 0}',
+                                        color: Color(0xffF1D3B3)),
+                                  ),
                                 ),
                                 Expanded(
                                   flex: 1,
-                                  child: StatCard(
-                                      title: '',
-                                      value:
-                                          '${data.dashboard?.semenTransfer ?? 0}',
-                                      color: Color(0xffCFE9FA)),
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      context.pushNamed(AlwathbaRouteNames
+                                          .semenTransferScreen);
+                                    },
+                                    child: StatCard(
+                                        title: '',
+                                        value:
+                                            '${data.dashboard?.semenTransfer ?? 0}',
+                                        color: Color(0xffCFE9FA)),
+                                  ),
                                 ),
                               ],
                             ),

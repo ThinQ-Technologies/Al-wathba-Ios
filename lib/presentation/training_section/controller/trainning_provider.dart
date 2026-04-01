@@ -240,7 +240,7 @@ class TrainningProvider extends ChangeNotifier {
   bool isRacesLoading = false;
   String? racesError;
   List<TrainerRaceListItem> trainerRaces = [];
-  String racesListedInfo = 'All Locations';
+  String racesListedInfo = '';
   String racesTotalRecords = '';
 
   // Track if API fetched

@@ -6,7 +6,6 @@ import 'package:alwathba_ios_app/core/utils/appbar_custom_widget.dart';
 import 'package:alwathba_ios_app/core/utils/custom_text.dart';
 import 'package:alwathba_ios_app/core/utils/spacing.dart';
 import 'package:alwathba_ios_app/presentation/horse_list_section/widgets/horse_list_shimmer_widget.dart';
-import 'package:alwathba_ios_app/presentation/horse_list_section/widgets/horse_list_widget.dart';
 import 'package:alwathba_ios_app/presentation/horse_list_section/widgets/horse_tabbar_widget.dart';
 import 'package:alwathba_ios_app/presentation/training_section/controller/trainning_provider.dart';
 import 'package:alwathba_ios_app/presentation/training_section/widgets/training_list_widget.dart';
@@ -35,6 +34,7 @@ class _TrainingScreenState extends State<TrainingScreen>
   void initState() {
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
+    _tabController.addListener(_handleTabSelection);
     _searchController = TextEditingController();
 
     context.read<TrainningProvider>().clearCache();
@@ -143,6 +143,19 @@ class _TrainingScreenState extends State<TrainingScreen>
         return 'France';
       default:
         return 'ALL'; // ALL
+    }
+  }
+
+  int _previousTabIndex = 0;
+
+  void _handleTabSelection() {
+    if (_tabController.indexIsChanging) {
+      _previousTabIndex = _tabController.index;
+      return;
+    }
+    if (_tabController.index != _previousTabIndex) {
+      _previousTabIndex = _tabController.index;
+      _onTabChanged(_tabController.index);
     }
   }
 
@@ -277,6 +290,7 @@ class _TrainingScreenState extends State<TrainingScreen>
                 'empId': item.empId,
                 'location': item.location,
                 'trainerName': item.employeeName,
+                'keyType': tabKey,
               },
             );
           },
@@ -302,7 +316,8 @@ class _TrainingScreenState extends State<TrainingScreen>
           },
           builder: (context, value, childWidget) {
             return Transform.translate(
-              offset: Offset(value * 50, 0), // right → left, reduced distance for smoother feel
+              offset: Offset(value * 50,
+                  0), // right → left, reduced distance for smoother feel
               child: Opacity(
                 opacity: 1 - value,
                 child: childWidget,

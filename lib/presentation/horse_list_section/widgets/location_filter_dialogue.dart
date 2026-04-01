@@ -52,7 +52,7 @@ class _LocationFilterDialogState extends State<LocationFilterDialog> {
         child: Column(
           children: [
             buildsText(
-              title: 'Select Location',
+              title: 'Select Locations',
               size: 20.sp,
               color: const Color(0xFF7B4B36), // Brownish color for title
               fontWeight: FontWeight.w500,
@@ -189,6 +189,7 @@ class _LocationFilterDialogState extends State<LocationFilterDialog> {
           onTap: () {
             // Return selected item
             Navigator.of(context).pop(item);
+            provider.horsesForTab(item.lookname ?? "");
           },
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
@@ -225,9 +226,20 @@ class _LocationFilterDialogState extends State<LocationFilterDialog> {
             color: const Color(0xFF4A7D46), size: 24.sp),
       );
     } else if (name == 'uae') {
-      return Text(
-        '🇦🇪',
-        style: TextStyle(fontSize: 22.sp),
+      return Image.asset(
+        "assets/images/uae_flag.png",
+        width: 24.w,
+        height: 24.h,
+        errorBuilder: (_, __, ___) =>
+            Text("🇦🇪", style: TextStyle(fontSize: 22.sp)),
+      );
+    } else if (name == 'france') {
+      return Image.asset(
+        "assets/images/france_flag.png",
+        width: 24.w,
+        height: 24.h,
+        errorBuilder: (_, __, ___) =>
+            Text("🇫🇷", style: TextStyle(fontSize: 22.sp)),
       );
     } else {
       return Icon(Icons.arrow_forward,
@@ -235,4 +247,36 @@ class _LocationFilterDialogState extends State<LocationFilterDialog> {
           size: 24.sp); // Greyish-blue right arrow
     }
   }
+
+/* 
+  Widget _buildPrefixIcon(String lookname) {
+    final name = lookname.trim().toLowerCase();
+    if (name == 'all') {
+      // Using a rotated standard arrow avoids "missing icon" crashes on older Flutter SDKs
+      // which completely hides the item from the list view.
+      return Transform.rotate(
+        angle: -0.785398, // -45 degrees
+        child: Icon(Icons.arrow_forward,
+            color: const Color(0xFF4A7D46), size: 24.sp),
+      );
+    } else if (name == 'uae') {
+      return Image.asset(
+        "assets/images/uae_flag.png",
+        width: 24.w,
+        height: 24.h,
+        errorBuilder: (_, __, ___) => Text("🇦🇪", style: TextStyle(fontSize: 22.sp)),
+      );
+    } else if (name == 'france') {
+      return Image.asset(
+        "assets/images/france_flag.png",
+        width: 24.w,
+        height: 24.h,
+        errorBuilder: (_, __, ___) => Text("🇫🇷", style: TextStyle(fontSize: 22.sp)),
+      );
+    } else {
+      return Icon(Icons.arrow_forward,
+          color: const Color(0xFF8C98A4),
+          size: 24.sp); // Greyish-blue right arrow
+    }
+  } */
 }

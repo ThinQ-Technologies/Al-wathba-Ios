@@ -13,6 +13,7 @@ class RaceListProvider extends ChangeNotifier {
   final TextEditingController searchController = TextEditingController();
 
   String currentRaceItemId = '';
+  String currentSurfaceFilter = ''; // '' means All
   String listedInfo = 'All Locations';
   String currentTab = 'ALL';
   bool isLoading = false;
@@ -27,10 +28,22 @@ class RaceListProvider extends ChangeNotifier {
     required String raceItemId,
   }) {
     currentRaceItemId = raceItemId;
+    currentSurfaceFilter = '';
     listedInfo = 'All Locations';
     currentTab = 'ALL';
     errorMessage = null;
     searchController.clear();
+    _tabItems.clear();
+    notifyListeners();
+  }
+
+  void setSurfaceFilter(String surfaceValue) {
+    final normalized = surfaceValue.trim();
+    final lower = normalized.toLowerCase();
+    currentSurfaceFilter = lower == 'all'
+        ? ''
+        : (lower == 'synthetic' ? 'Sysnthetic' : normalized);
+    // Surface affects `filtertype`, so cached results by tab may become stale.
     _tabItems.clear();
     notifyListeners();
   }
@@ -55,7 +68,8 @@ class RaceListProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final filterType = tabKey == 'ALL' ? '' : tabKey;
+      // filtertype comes from the surface dialog (All/Turf/Dirt/Synthetic).
+      final filterType = currentSurfaceFilter;
       final keyIdValue =
           tabKey == 'ALL' ? '' : (tabKey == 'FRANCE' ? 'France' : tabKey);
 

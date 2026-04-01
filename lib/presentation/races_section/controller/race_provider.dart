@@ -32,6 +32,7 @@ class RaceProvider extends ChangeNotifier {
     String? keyId,
   }) async {
     try {
+      
       isLoading = true;
       errorMessage = null;
       currentSearch = searchValue ?? currentSearch;

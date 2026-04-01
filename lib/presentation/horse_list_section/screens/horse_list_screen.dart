@@ -40,6 +40,7 @@ class _HorseListScreenState extends State<HorseListScreen>
   void initState() {
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
+    _tabController.addListener(_handleTabSelection);
     _searchController = TextEditingController();
     // Initial API call for "ALL" tab
     context.read<HorseListProvider>().clearCache(keyType: widget.keyType);
@@ -72,6 +73,7 @@ class _HorseListScreenState extends State<HorseListScreen>
         filterType:
             selectedLocation.lookcode ?? '', // Send exact backend location id
         keyType: widget.keyType, // Pass the specific entity scope
+        listedInfoOverride: selectedLocation.lookname,
       );
     }
   }
@@ -153,7 +155,6 @@ class _HorseListScreenState extends State<HorseListScreen>
           Expanded(
             child: TabBarView(
               controller: _tabController,
-              physics: NeverScrollableScrollPhysics(),
               children: [
                 _buildTab(0, provider),
                 _buildTab(1, provider),
@@ -175,6 +176,22 @@ class _HorseListScreenState extends State<HorseListScreen>
         return 'FRANCE';
       default:
         return 'ALL';
+    }
+  }
+
+  int _previousTabIndex = 0;
+
+  void _handleTabSelection() {
+    // If the tab is changing via a direct tap, the TabBar's onTap already handles `_onTabChanged`.
+    if (_tabController.indexIsChanging) {
+      _previousTabIndex = _tabController.index;
+      return;
+    }
+
+    // If perfectly swiping, `indexIsChanging` is false, but the index updates when crossed halfway.
+    if (_tabController.index != _previousTabIndex) {
+      _previousTabIndex = _tabController.index;
+      _onTabChanged(_tabController.index);
     }
   }
 

@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'package:alwathba_ios_app/core/api_services/dio_api_helper.dart';
-import 'package:alwathba_ios_app/core/api_services/url_constant.dart';
 import 'package:alwathba_ios_app/data/model_classes/horse_list_model/horse_list_filter_model.dart';
 import 'package:alwathba_ios_app/data/model_classes/horse_list_model/horse_list_item_model.dart';
 import 'package:dio/dio.dart';
@@ -44,19 +43,35 @@ class HorseListProvider extends ChangeNotifier {
   totalRecordsTextForTab(String tabKey, {String keyType = 'HORSE'}) {
     final cacheKey = '${keyType}_$tabKey';
     if (_tabTotalRecordsText.containsKey(cacheKey)) {
-      return _tabTotalRecordsText[cacheKey]!;
+      final count = _tabTotalRecordsText[cacheKey] ?? 0;
+      return 'Total $count records';
     }
     final count = horsesForTab(tabKey, keyType: keyType).length;
-    return 'Total $count record';
+    return 'Total $count records';
   }
+
+ /*  tabUnderListedInfo(String tabKey, {String keyType = 'HORSE'}) {
+   _tabListedInfo[keyType] =tabKey??""
+  } */
 
   Future<void> fetchHorseListForTab(String tabKey,
       {bool forceRefresh = false,
       String? searchValue,
       String? filterType,
-      String keyType = 'HORSE'}) async {
+      String keyType = 'HORSE',
+      String? listedInfoOverride}) async {
     final cacheKey = '${keyType}_$tabKey';
     final normalizedSearch = searchValue ?? _tabSearchValue[cacheKey] ?? '';
+
+    // If user clicked a filter, we want to immediately reflect that selection
+    // in the header (_tabListedInfo) even before the API metadata loads.
+    if (listedInfoOverride != null) {
+      final raw = listedInfoOverride.trim();
+      final normalized = raw.toLowerCase();
+      final display =
+          (raw.isEmpty || normalized == 'all') ? 'All Locations' : raw;
+      _tabListedInfo[cacheKey] = display;
+    }
 
     if (!forceRefresh &&
         horsesForTab(tabKey, keyType: keyType).isNotEmpty &&
@@ -118,11 +133,17 @@ class HorseListProvider extends ChangeNotifier {
           final dynListedInfo = firstRaw['listedInfo']?.toString() ?? '';
           final dynTotal = firstRaw['totalrecords']?.toString() ?? '';
 
-          if (dynListedInfo.trim().isNotEmpty) {
+          // If an override exists, keep it (user-selected value).
+          if (listedInfoOverride == null &&
+              dynListedInfo.trim().isNotEmpty) {
             _tabListedInfo[cacheKey] = dynListedInfo;
           }
           if (dynTotal.trim().isNotEmpty) {
-            _tabTotalRecordsText[cacheKey] = dynListedInfo.length;
+            final match = RegExp(r'\d+').firstMatch(dynTotal);
+            if (match != null) {
+              _tabTotalRecordsText[cacheKey] =
+                  int.parse(match.group(0)!);
+            }
           }
         }
       }

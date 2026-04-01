@@ -1,7 +1,9 @@
 import 'package:alwathba_ios_app/core/constants/app_colors.dart';
 import 'package:alwathba_ios_app/data/model_classes/dashboard_model/dashboard_model.dart';
+import 'package:alwathba_ios_app/core/routes/route_names.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
 class BreedingDonutChart extends StatefulWidget {
@@ -66,7 +68,7 @@ class _BreedingDonutChartState extends State<BreedingDonutChart>
     final int total = widget.data.breedTotal ?? 0;
 
     return Container(
-      padding: EdgeInsets.all(10.w),
+      padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 10.h),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12.r),
@@ -78,7 +80,7 @@ class _BreedingDonutChartState extends State<BreedingDonutChart>
       child: Row(
         children: [
           SizedBox(
-            width: 175.w,
+            width: 165.w,
             height: 180.w,
             child: Stack(
               alignment: Alignment.center,
@@ -132,13 +134,13 @@ class _BreedingDonutChartState extends State<BreedingDonutChart>
                   ],
                 ),
                 CircleAvatar(
-                  radius: 67.w,
+                  radius: 60.w,
                   backgroundColor: Colors.white.withOpacity(0.3),
                 ),
               ],
             ),
           ),
-          SizedBox(width: 4.w),
+          SizedBox(width: 1.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -146,29 +148,44 @@ class _BreedingDonutChartState extends State<BreedingDonutChart>
               children: chartData.map((e) {
                 return Padding(
                   padding: EdgeInsets.symmetric(vertical: 3.h),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 12.w,
-                        height: 12.w,
-                        decoration: BoxDecoration(
-                          color: e.title.contains('Natural Covering')
-                              ? Color(0xff4A90E2)
-                              : e.title.contains('Artificial Insemination')
-                                  ? Color(0xff4CD7A5)
-                                  : e.color,
-                          shape: BoxShape.circle,
+                  child: GestureDetector(
+                    onTap: () {
+                      if (e.title.contains('Embryo')) {
+                        context
+                            .pushNamed(AlwathbaRouteNames.embryoTransferScreen);
+                      } else if (e.title.contains('Natural')) {
+                        context.pushNamed(
+                            AlwathbaRouteNames.naturalCoveringScreen);
+                      } else if (e.title.contains('Artificial')) {
+                        context.pushNamed(
+                            AlwathbaRouteNames.artificialInseminationScreen);
+                      }
+                    },
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Container(
+                          width: 16.w,
+                          height: 16.w,
+                          decoration: BoxDecoration(
+                            color: e.title.contains('Natural Covering')
+                                ? Color(0xff4A90E2)
+                                : e.title.contains('Artificial Insemination')
+                                    ? Color(0xff4CD7A5)
+                                    : e.color,
+                            shape: BoxShape.circle,
+                          ),
                         ),
-                      ),
-                      SizedBox(width: 5.w),
-                      Expanded(
-                        child: Text(
-                          e.title,
-                          style: TextStyle(fontSize: 10.sp),
-                          // overflow: TextOverflow.ellipsis,
+                        SizedBox(width: 4.w),
+                        Expanded(
+                          child: Text(
+                            e.title,
+                            style: TextStyle(fontSize: 11.sp),
+                            // overflow: TextOverflow.ellipsis,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 );
               }).toList(),

@@ -30,9 +30,9 @@ class _TrainingLocationFilterDialogState
     super.initState();
     Future.microtask(() {
       context.read<TrainningProvider>().fetchTrainerLocations(
-        widget.headValue, 
-        recordId: widget.recordId,
-      );
+            widget.headValue,
+            recordId: widget.recordId,
+          );
     });
   }
 
@@ -232,6 +232,14 @@ class _TrainingLocationFilterDialogState
       return Text(
         '🇦🇪',
         style: TextStyle(fontSize: 22.sp),
+      );
+    } else if (name == 'france') {
+      return Image.asset(
+        "assets/images/france_flag.png",
+        width: 24.w,
+        height: 24.h,
+        errorBuilder: (_, __, ___) =>
+            Text("🇫🇷", style: TextStyle(fontSize: 22.sp)),
       );
     } else {
       return Icon(Icons.arrow_forward,

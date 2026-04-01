@@ -37,6 +37,7 @@ class _FoaledScreenState extends State<FoaledScreen>
   void initState() {
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
+    _tabController.addListener(_handleTabSelection);
     _searchController = TextEditingController();
 
     final provider = context.read<HorseListProvider>();
@@ -100,6 +101,19 @@ class _FoaledScreenState extends State<FoaledScreen>
         return 'FRANCE';
       default:
         return 'ALL';
+    }
+  }
+
+  int _previousTabIndex = 0;
+
+  void _handleTabSelection() {
+    if (_tabController.indexIsChanging) {
+      _previousTabIndex = _tabController.index;
+      return;
+    }
+    if (_tabController.index != _previousTabIndex) {
+      _previousTabIndex = _tabController.index;
+      _onTabChanged(_tabController.index);
     }
   }
 
@@ -192,7 +206,6 @@ class _FoaledScreenState extends State<FoaledScreen>
           Expanded(
             child: TabBarView(
               controller: _tabController,
-              physics: NeverScrollableScrollPhysics(),
               children: [
                 _buildTab(0, provider),
                 _buildTab(1, provider),
@@ -319,7 +332,8 @@ class _FoaledScreenState extends State<FoaledScreen>
           },
           builder: (context, value, childWidget) {
             return Transform.translate(
-              offset: Offset(value * 50, 0), // right → left, reduced distance for smoother feel
+              offset: Offset(value * 50,
+                  0), // right → left, reduced distance for smoother feel
               child: Opacity(
                 opacity: 1 - value,
                 child: childWidget,

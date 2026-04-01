@@ -2,9 +2,11 @@ import 'package:alwathba_ios_app/core/constants/app_colors.dart';
 import 'package:alwathba_ios_app/core/utils/animated_tab_bar.dart';
 import 'package:alwathba_ios_app/core/utils/appbar_custom_widget.dart';
 import 'package:alwathba_ios_app/core/utils/spacing.dart';
+import 'package:alwathba_ios_app/data/model_classes/races_model/race_list_horse_model.dart';
 import 'package:alwathba_ios_app/presentation/horse_list_section/widgets/horse_tabbar_widget.dart';
 import 'package:alwathba_ios_app/presentation/races_section/controller/race_list_provider.dart';
 import 'package:alwathba_ios_app/presentation/races_section/widgets/race_card_shimmer_widget.dart';
+import 'package:alwathba_ios_app/presentation/races_section/widgets/race_wins_time_filter_dialog.dart';
 import 'package:alwathba_ios_app/presentation/races_section/widgets/races_win_list_dialogue.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -25,15 +27,19 @@ class RaceWinsListScreen extends StatefulWidget {
 class _RaceWinsListScreenState extends State<RaceWinsListScreen>
     with SingleTickerProviderStateMixin {
   late final TabController _tabController;
-  late Future<void> _firstLoad;
 
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
+    _tabController.addListener(_handleTabSelection);
+
     final provider = context.read<RaceListProvider>();
     provider.initialize(raceItemId: widget.raceId);
-    _firstLoad = provider.fetchForTab('ALL', forceRefresh: true);
+
+    Future.microtask(() {
+      provider.fetchForTab('ALL', forceRefresh: true);
+    });
   }
 
   @override
@@ -53,84 +59,116 @@ class _RaceWinsListScreenState extends State<RaceWinsListScreen>
     }
   }
 
+  int _previousTabIndex = 0;
+
+  void _handleTabSelection() {
+    if (_tabController.indexIsChanging) {
+      _previousTabIndex = _tabController.index;
+      return;
+    }
+    if (_tabController.index != _previousTabIndex) {
+      _previousTabIndex = _tabController.index;
+      _onTabChanged(_tabController.index);
+    }
+  }
+
   void _onTabChanged(int index) {
     final tabKey = _tabKeyForIndex(index);
-    context.read<RaceListProvider>().fetchForTab(tabKey);
+    final provider = context.read<RaceListProvider>();
+    if (!provider.isLoading && provider.itemsForTab(tabKey).isEmpty) {
+      provider.fetchForTab(tabKey);
+    }
+  }
+
+  void _openTimeFilterDialog() {
+    final api = context.read<RaceListProvider>().api;
+    showDialog<String>(
+      context: context,
+      builder: (_) => RaceWinsTimeFilterDialog(api: api),
+    ).then((selectedCode) {
+      if (!mounted || selectedCode == null) return;
+      final tabKey = _tabKeyForIndex(_tabController.index);
+      final provider = context.read<RaceListProvider>();
+      provider.setSurfaceFilter(selectedCode);
+      provider.fetchForTab(tabKey, forceRefresh: true);
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<RaceListProvider>();
-    final tabKey = _tabKeyForIndex(_tabController.index);
-    final items = provider.itemsForTab(tabKey);
+    final currentTabKey = _tabKeyForIndex(_tabController.index);
 
     return Scaffold(
       appBar: const CustomAppBar(title: 'Wins List'),
-      body: FutureBuilder<void>(
-        future: _firstLoad,
-        builder: (context, snapshot) {
-          return Column(
-            children: [
-              Container(
-                color: AppColors.white,
-                child: Column(
-                  children: [
-                    HorseTabs(
-                      tabController: _tabController,
-                      onTabChanged: _onTabChanged,
-                    ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 14.w),
-                      child: Divider(color: AppColors.grey, thickness: 3),
-                    ),
-                    HorseSearchBar(
-                      controller: provider.searchController,
-                      hintText: 'Search by horse name...',
-                      onSearch: provider.onSearch,
-                      onRefresh: provider.onRefresh,
-                      onFilterTap: null,
-                    ),
-                    Spacing.heightB(5),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 14.w),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            provider.listedInfo,
-                            style: TextStyle(
-                              fontSize: 12.sp,
-                              color: AppColors.buttonColor,
-                            ),
-                          ),
-                          Text(
-                            'Total ${items.length} records',
-                            style: TextStyle(
-                              fontSize: 12.sp,
-                              color: Colors.grey,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Spacing.heightB(5),
-                  ],
+      body: Column(
+        children: [
+          Container(
+            color: AppColors.white,
+            child: Column(
+              children: [
+                HorseTabs(
+                  tabController: _tabController,
+                  onTabChanged: _onTabChanged,
                 ),
-              ),
-              Expanded(
-                child: _buildBody(provider, items, snapshot),
-              ),
-            ],
-          );
-        },
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 14.w),
+                  child: Divider(color: AppColors.grey, thickness: 3),
+                ),
+                HorseSearchBar(
+                  controller: provider.searchController,
+                  hintText: 'Search by horse name...',
+                  onSearch: provider.onSearch,
+                  onRefresh: provider.onRefresh,
+                  onFilterTap: _openTimeFilterDialog,
+                ),
+                Spacing.heightB(5),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 14.w),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        provider.listedInfo,
+                        style: TextStyle(
+                          fontSize: 12.sp,
+                          color: AppColors.buttonColor,
+                        ),
+                      ),
+                      Text(
+                        'Total ${provider.itemsForTab(currentTabKey).length} records',
+                        style: TextStyle(
+                          fontSize: 12.sp,
+                          color: Colors.grey,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Spacing.heightB(5),
+              ],
+            ),
+          ),
+          Expanded(
+            child: TabBarView(
+              controller: _tabController,
+              children: [
+                _buildTab(0, provider),
+                _buildTab(1, provider),
+                _buildTab(2, provider),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
 
-  Widget _buildBody(RaceListProvider provider, List<dynamic> items,
-      AsyncSnapshot<void> snapshot) {
-    if (snapshot.connectionState == ConnectionState.waiting ||
-        provider.isLoading) {
+  Widget _buildTab(int index, RaceListProvider provider) {
+    final tabKey = _tabKeyForIndex(index);
+    final items = provider.itemsForTab(tabKey);
+
+    if (provider.isLoading && items.isEmpty) {
       return RaceListShimmer();
     }
 
@@ -143,8 +181,7 @@ class _RaceWinsListScreenState extends State<RaceWinsListScreen>
             SizedBox(height: 10.h),
             ElevatedButton(
               onPressed: () {
-                provider.fetchForTab(_tabKeyForIndex(_tabController.index),
-                    forceRefresh: true);
+                provider.fetchForTab(tabKey, forceRefresh: true);
               },
               child: const Text('Retry'),
             ),
@@ -154,7 +191,7 @@ class _RaceWinsListScreenState extends State<RaceWinsListScreen>
     }
 
     if (items.isEmpty) {
-      return const Center(child: Text('No horses found'));
+      return const Center(child: Text('No wins found'));
     }
 
     return ListView.builder(
@@ -164,7 +201,10 @@ class _RaceWinsListScreenState extends State<RaceWinsListScreen>
         final item = items[index];
         return GestureDetector(
           onTap: () {
-            showDialog(context: context, builder: (context) => RacesWinListDialogue(race: item));
+            showDialog(
+              context: context,
+              builder: (context) => RacesWinListDialogue(race: item),
+            );
           },
           child: Container(
             margin: EdgeInsets.symmetric(horizontal: 8.w, vertical: 5.h),
@@ -172,7 +212,9 @@ class _RaceWinsListScreenState extends State<RaceWinsListScreen>
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(12.r),
-              boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 4)],
+              boxShadow: const [
+                BoxShadow(color: Colors.black12, blurRadius: 4)
+              ],
             ),
             child: Row(
               children: [

@@ -1,9 +1,9 @@
 import 'package:alwathba_ios_app/core/utils/appbar_custom_widget.dart';
+import 'package:alwathba_ios_app/core/utils/spacing.dart';
 import 'package:alwathba_ios_app/presentation/horse_list_section/screens/horse_pdf_viewer/horse_pdf_viewer_screens.dart';
 import 'package:alwathba_ios_app/presentation/horse_list_section/widgets/horse_list_widget.dart';
 import 'package:alwathba_ios_app/presentation/horse_list_section/widgets/horse_tabbar_widget.dart';
 import 'package:alwathba_ios_app/presentation/training_section/controller/trainning_provider.dart';
-import 'package:alwathba_ios_app/data/model_classes/training_models/trainer_horse_model.dart';
 import 'package:alwathba_ios_app/data/model_classes/training_models/trainer_race_model.dart';
 import 'package:alwathba_ios_app/presentation/training_section/widgets/training_location_filter_dialog.dart';
 import 'package:alwathba_ios_app/presentation/training_section/widgets/training_victory_dialogue.dart';
@@ -17,7 +17,8 @@ import '../../../horse_list_section/widgets/horse_list_shimmer_widget.dart';
 
 class TrainersDetailsScreen extends StatefulWidget {
   final Map<String, dynamic> args;
-  const TrainersDetailsScreen({super.key, required this.args});
+  final String keyType;
+  const TrainersDetailsScreen({super.key, required this.args, required this.keyType});
 
   @override
   State<TrainersDetailsScreen> createState() => _TrainersDetailsScreenState();
@@ -180,6 +181,11 @@ class _TrainersDetailsScreenState extends State<TrainersDetailsScreen>
                     ],
                   ),
                 ),
+                // Spacing.heightB(5),
+                Divider(
+                  color: AppColors.grey,
+                  thickness: 3,
+                ),
                 const SizedBox(height: 10),
                 HorseSearchBar(
                   controller: _searchController,
@@ -189,6 +195,33 @@ class _TrainersDetailsScreenState extends State<TrainersDetailsScreen>
                   onFilterTap: _onFilterTap,
                 ),
                 const SizedBox(height: 8),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 14.w),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      buildsText(
+                          title: _tabController.index == 0
+                              ? provider.horsesListedInfo
+                              : provider.racesListedInfo,
+                          size: 12.sp,
+                          color: AppColors.buttonColor,
+                          fontWeight: FontWeight.w400),
+                      buildsText(
+                          title: _tabController.index == 0
+                              ? (provider.horsesTotalRecords.trim().isNotEmpty
+                                  ? provider.horsesTotalRecords
+                                  : "Total ${provider.trainerHorses.length} records")
+                              : (provider.racesTotalRecords.trim().isNotEmpty
+                                  ? provider.racesTotalRecords
+                                  : "Total ${provider.trainerRaces.length} records"),
+                          size: 12.sp,
+                          color: Colors.grey,
+                          fontWeight: FontWeight.w400)
+                    ],
+                  ),
+                ),  
+                Spacing.heightB(5),
               ],
             ),
           ),

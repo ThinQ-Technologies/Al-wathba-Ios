@@ -10,6 +10,12 @@ class AlwathbaRouteNames {
   static String semenStockScreen = 'semenStockScreen';
   static String foaledScreen = 'foaledScreen';
   static String trainingDetailsScreen = 'trainingDetailsScreen';
-    static String racesScreen = 'racesScreen';
-
+  static String racesScreen = 'racesScreen';
+  static String semenCollectionScreen = 'semenCollectionScreen';
+  static String semenSalesScreen = 'semenSalesScreen';
+  static String semenPurchaseScreen = 'semenPurchaseScreen';
+  static String semenTransferScreen = 'semenTransferScreen';
+  static String embryoTransferScreen = 'embryoTransferScreen';
+  static String naturalCoveringScreen = 'naturalCoveringScreen';
+  static String artificialInseminationScreen = 'artificialInseminationScreen';
 }

@@ -20,6 +20,9 @@ class RaceListScreen extends StatefulWidget {
 
 class _RaceListScreenState extends State<RaceListScreen> {
   late Future<void> _raceFuture;
+  bool _playEntryAnimation = false;
+  final Set<String> _animatedItems = {};
+  bool _entryAnimationScheduled = false;
 
   Future<void> _openTrackSurfaceFilter() async {
     final selected = await showDialog<String>(
@@ -147,12 +150,26 @@ class _RaceListScreenState extends State<RaceListScreen> {
       return const Center(child: Text("No races found"));
     }
 
-    return ListView.builder(
+    // Start entry animation only once (first screen open + first data load).
+    if (!_playEntryAnimation &&
+        !_entryAnimationScheduled &&
+        provider.races.isNotEmpty) {
+      _entryAnimationScheduled = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        setState(() {
+          _playEntryAnimation = true;
+        });
+      });
+    }
+
+    final listView = ListView.builder(
       padding: EdgeInsets.all(12.w),
       itemCount: provider.races.length,
       itemBuilder: (_, i) {
         final race = provider.races[i];
-        return GestureDetector(
+
+        final child = GestureDetector(
           onTap: () {
             Navigator.push(
               context,
@@ -165,7 +182,48 @@ class _RaceListScreenState extends State<RaceListScreen> {
           },
           child: RaceCard(item: race),
         );
+
+        final itemKey = '${race.itemId}_$i';
+        final hasAnimated = _animatedItems.contains(itemKey);
+
+        // Same condition style as other list screens: only animate items during
+        // first entry, and stop animating after a certain index.
+        if (!_playEntryAnimation || hasAnimated || i > 10) return child;
+
+        return TweenAnimationBuilder<double>(
+          tween: Tween(begin: 1, end: 0),
+          duration: Duration(milliseconds: 700 + (i * 100)),
+          curve: Curves.easeOutCubic,
+          onEnd: () {
+            _animatedItems.add(itemKey);
+          },
+          builder: (context, value, childWidget) {
+            return Transform.translate(
+              offset: Offset(value * 120, 0),
+              child: Opacity(
+                opacity: 1 - value,
+                child: childWidget,
+              ),
+            );
+          },
+          child: child,
+        );
       },
+    );
+
+    if (!_playEntryAnimation) {
+      return listView;
+    }
+
+    return AnimatedOpacity(
+      opacity: _playEntryAnimation ? 1 : 0,
+      duration: const Duration(milliseconds: 500),
+      child: AnimatedSlide(
+        offset: _playEntryAnimation ? Offset.zero : const Offset(0, 0.1),
+        duration: const Duration(milliseconds: 500),
+        curve: Curves.easeOut,
+        child: listView,
+      ),
     );
   }
 }
