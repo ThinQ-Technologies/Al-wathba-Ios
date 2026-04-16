@@ -6,7 +6,7 @@ import 'package:alwathba_ios_app/data/model_classes/races_model/race_list_horse_
 import 'package:alwathba_ios_app/presentation/horse_list_section/widgets/horse_tabbar_widget.dart';
 import 'package:alwathba_ios_app/presentation/races_section/controller/race_list_provider.dart';
 import 'package:alwathba_ios_app/presentation/races_section/widgets/race_card_shimmer_widget.dart';
-import 'package:alwathba_ios_app/presentation/races_section/widgets/race_wins_time_filter_dialog.dart';
+import 'package:alwathba_ios_app/presentation/races_section/widgets/race_wins_track_surface_filter_dialog.dart';
 import 'package:alwathba_ios_app/presentation/races_section/widgets/races_win_list_dialogue.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -80,11 +80,10 @@ class _RaceWinsListScreenState extends State<RaceWinsListScreen>
     }
   }
 
-  void _openTimeFilterDialog() {
-    final api = context.read<RaceListProvider>().api;
+  void _openSurfaceFilterDialog() {
     showDialog<String>(
       context: context,
-      builder: (_) => RaceWinsTimeFilterDialog(api: api),
+      builder: (_) => const RaceWinsTrackSurfaceFilterDialog(),
     ).then((selectedCode) {
       if (!mounted || selectedCode == null) return;
       final tabKey = _tabKeyForIndex(_tabController.index);
@@ -120,7 +119,7 @@ class _RaceWinsListScreenState extends State<RaceWinsListScreen>
                   hintText: 'Search by horse name...',
                   onSearch: provider.onSearch,
                   onRefresh: provider.onRefresh,
-                  onFilterTap: _openTimeFilterDialog,
+                  onFilterTap: _openSurfaceFilterDialog,
                 ),
                 Spacing.heightB(5),
                 Padding(

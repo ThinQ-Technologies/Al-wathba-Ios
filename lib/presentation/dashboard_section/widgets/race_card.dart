@@ -1,4 +1,5 @@
 import 'package:alwathba_ios_app/core/utils/spacing.dart';
+import 'package:alwathba_ios_app/core/utils/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -48,14 +49,14 @@ class RaceCard extends StatelessWidget {
           Padding(
             padding: EdgeInsets.only(right: 10.w),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
                   'Total Race',
                   style: TextStyle(
                       fontFamily: 'open sans', fontWeight: FontWeight.w400),
                 ),
-                Text(totalRace.toString()),
+                Text(totalRace.withCommas),
                 // Spacing.widthB(10)
               ],
             ),
@@ -63,14 +64,14 @@ class RaceCard extends StatelessWidget {
           Padding(
             padding: EdgeInsets.only(right: 10.w),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
                   'Winners',
                   style: TextStyle(
                       fontFamily: 'open sans', fontWeight: FontWeight.w400),
                 ),
-                Text(winners.toString()),
+                Text(winners.withCommas),
                 // Spacing.widthB(10)
               ],
             ),
@@ -99,7 +100,7 @@ class RaceCard extends StatelessWidget {
                           Text('UAE'),
                         ],
                       ),
-                      Text(uae.toString()),
+                      Text(uae.withCommas),
                     ],
                   ),
                 ),
@@ -123,10 +124,10 @@ class RaceCard extends StatelessWidget {
                             'assets/images/france_flag.png',
                             width: 20.w,
                           ),
-                          Text('France'),
+                          Text('FRANCE'),
                         ],
                       ),
-                      Text(france.toString()),
+                      Text(france.withCommas),
                     ],
                   ),
                 ),

@@ -1,6 +1,8 @@
 import 'package:alwathba_ios_app/core/utils/spacing.dart';
+import 'package:alwathba_ios_app/core/utils/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
 
 class GradientStatCard extends StatefulWidget {
   final String title;
@@ -91,7 +93,7 @@ class _GradientStatCardState extends State<GradientStatCard>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-
+    final _formatter = NumberFormat('#,##,###');
     return Container(
       padding: EdgeInsets.all(14.w),
       decoration: BoxDecoration(
@@ -129,14 +131,14 @@ class _GradientStatCardState extends State<GradientStatCard>
               Spacing.heightB(5),
               Center(
                 child: Text(
-                  _totalAnim.value.toString(),
+                  _totalAnim.value.withCommas,
                   style: TextStyle(
                     fontSize: 23.sp,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
               ),
-              Container( 
+              Container(
                 height: 1.5,
                 decoration: BoxDecoration(
                     color: Colors.white.withOpacity(0.6),
@@ -172,7 +174,7 @@ class _GradientStatCardState extends State<GradientStatCard>
         ),
         SizedBox(width: 6.w),
         Text(
-          value.toString(),
+          value.withCommas,
           style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w600),
         ),
       ],

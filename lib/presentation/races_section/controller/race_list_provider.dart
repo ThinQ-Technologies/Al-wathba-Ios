@@ -40,9 +40,8 @@ class RaceListProvider extends ChangeNotifier {
   void setSurfaceFilter(String surfaceValue) {
     final normalized = surfaceValue.trim();
     final lower = normalized.toLowerCase();
-    currentSurfaceFilter = lower == 'all'
-        ? ''
-        : (lower == 'synthetic' ? 'Sysnthetic' : normalized);
+    currentSurfaceFilter =
+        lower == 'all' ? '' : (lower == 'synthetic' ? 'Synthetic' : normalized);
     // Surface affects `filtertype`, so cached results by tab may become stale.
     _tabItems.clear();
     notifyListeners();

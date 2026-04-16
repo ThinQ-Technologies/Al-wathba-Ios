@@ -71,6 +71,7 @@ class _FoaledScreenState extends State<FoaledScreen>
         forceRefresh: true,
         searchValue: '',
         filterType: selectedLocation.lookcode ?? '',
+        listedInfoOverride: selectedLocation.lookname ?? '',
         keyType: widget.keyType,
       );
     }

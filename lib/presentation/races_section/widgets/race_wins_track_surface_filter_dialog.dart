@@ -15,12 +15,12 @@ class _RaceWinsTrackSurfaceFilterDialogState
     extends State<RaceWinsTrackSurfaceFilterDialog> {
   final TextEditingController _searchController = TextEditingController();
 
-  // Value is aligned with API expectations (note the "Sysnthetic" typo).
+  // Value is aligned with API expectations.
   final List<_SurfaceItem> _surfaces = const [
     _SurfaceItem(label: 'All', value: ''),
     _SurfaceItem(label: 'Turf', value: 'Turf'),
     _SurfaceItem(label: 'Dirt', value: 'Dirt'),
-    _SurfaceItem(label: 'Synthetic', value: 'Sysnthetic'),
+    _SurfaceItem(label: 'Synthetic', value: 'Synthetic'),
   ];
 
   @override

@@ -194,7 +194,7 @@ class _TrainingLocationFilterDialogState
         return InkWell(
           onTap: () {
             // Return selected filter code to caller
-            Navigator.of(context).pop<String>(item.lookCode);
+            Navigator.of(context).pop<TrainerLocationItem>(item);
           },
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),

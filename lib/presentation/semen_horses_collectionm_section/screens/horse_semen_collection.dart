@@ -26,7 +26,6 @@ class _HorseSemenCollectionScreenState extends State<HorseSemenCollectionScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   late TextEditingController _searchController;
-
   static const String _keyId = '2026';
   late String _selectedKeyType;
   String _selectedFilterType = '';
@@ -196,7 +195,8 @@ class _HorseSemenCollectionScreenState extends State<HorseSemenCollectionScreen>
                         fontWeight: FontWeight.w400,
                       ),
                       buildsText(
-                        title: provider.totalRecordsTextForTab(keyType),
+                        title:
+                            'Total ${provider.itemsForTab(keyType).length} records',
                         size: 12.sp,
                         color: Colors.grey,
                         fontWeight: FontWeight.w400,

@@ -34,9 +34,8 @@ class _RaceListScreenState extends State<RaceListScreen> {
 
     final normalized = selected.trim();
     final lower = normalized.toLowerCase();
-    final filterValue = lower == 'all'
-        ? ''
-        : (lower == 'synthetic' ? 'Sysnthetic' : normalized);
+    final filterValue =
+        lower == 'all' ? '' : (lower == 'synthetic' ? 'Synthetic' : normalized);
 
     setState(() {
       _raceFuture = context.read<RaceProvider>().fetchRaces(
@@ -51,10 +50,14 @@ class _RaceListScreenState extends State<RaceListScreen> {
   void initState() {
     super.initState();
     _raceFuture = Future.microtask(() {
-      return context.read<RaceProvider>().fetchRaces(
-            keyType: widget.keyType,
-            keyId: '2026',
-          );
+      final provider = context.read<RaceProvider>();
+      provider.searchController.clear();
+      return provider.fetchRaces(
+        searchValue: '',
+        filterType: '',
+        keyType: widget.keyType,
+        keyId: '2026',
+      );
     });
   }
 
@@ -97,7 +100,7 @@ class _RaceListScreenState extends State<RaceListScreen> {
                         return provider.isLoading
                             ? const SizedBox.shrink()
                             : Text(
-                                "Total ${provider.races.length} records",
+                               "Total ${provider.races.length} records",
                                 style: TextStyle(
                                     fontSize: 12.sp,
                                     color: Colors.grey.withOpacity(0.5)),
@@ -170,8 +173,8 @@ class _RaceListScreenState extends State<RaceListScreen> {
         final race = provider.races[i];
 
         final child = GestureDetector(
-          onTap: () {
-            Navigator.push(
+          onTap: () async {
+            await Navigator.push(
               context,
               MaterialPageRoute(
                 builder: (_) => RaceWinsListScreen(
@@ -179,6 +182,19 @@ class _RaceListScreenState extends State<RaceListScreen> {
                 ),
               ),
             );
+
+            if (context.mounted) {
+              final provider = context.read<RaceProvider>();
+              provider.searchController.clear();
+              setState(() {
+                _raceFuture = provider.fetchRaces(
+                  searchValue: '',
+                  filterType: '',
+                  keyType: widget.keyType,
+                  keyId: '2026',
+                );
+              });
+            }
           },
           child: RaceCard(item: race),
         );

@@ -10,6 +10,7 @@ import 'package:alwathba_ios_app/presentation/horse_list_section/widgets/horse_t
 import 'package:alwathba_ios_app/presentation/training_section/controller/trainning_provider.dart';
 import 'package:alwathba_ios_app/presentation/training_section/widgets/training_list_widget.dart';
 import 'package:alwathba_ios_app/presentation/training_section/widgets/training_location_filter_dialog.dart';
+import 'package:alwathba_ios_app/data/model_classes/training_models/trainer_location_item_model.dart';
 import 'package:alwathba_ios_app/core/routes/route_names.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -107,7 +108,8 @@ class _TrainingScreenState extends State<TrainingScreen>
                         fontWeight: FontWeight.w400,
                       ),
                       buildsText(
-                        title: provider.totalRecordsTextForTab(currentTabKey),
+                        title:
+                            'Total ${provider.trainersForTab(currentTabKey).length} records',
                         size: 12.sp,
                         color: Colors.grey,
                         fontWeight: FontWeight.w400,
@@ -190,16 +192,19 @@ class _TrainingScreenState extends State<TrainingScreen>
     // headvalue for EmpLocation API: '' | 'UAE' | 'France'
     final headValue = tabKey == 'ALL' ? '' : tabKey;
 
-    final selectedCode = await showDialog<String>(
+    final selectedItem = await showDialog<TrainerLocationItem>(
       context: context,
       builder: (_) => TrainingLocationFilterDialog(headValue: headValue),
     );
-    log('selectedCode:$selectedCode');
-    if (selectedCode != null) {
+    log('selectedItem:${selectedItem?.lookCode}');
+    if (selectedItem != null) {
       _resetAnimation();
+      context
+          .read<TrainningProvider>()
+          .setManualFilterName(tabKey, selectedItem.lookName);
       context.read<TrainningProvider>().fetchTrainers(
             tabKey,
-            filterType: selectedCode, // -> filtertype
+            filterType: selectedItem.lookCode, // -> filtertype
             searchValue: _searchController.text.trim(),
             forceRefresh: true,
           );
@@ -283,8 +288,8 @@ class _TrainingScreenState extends State<TrainingScreen>
       itemBuilder: (context, index) {
         final item = trainers[index];
         final child = GestureDetector(
-          onTap: () {
-            context.pushNamed(
+          onTap: () async {
+            await context.pushNamed(
               AlwathbaRouteNames.trainingDetailsScreen,
               extra: {
                 'empId': item.empId,
@@ -293,6 +298,9 @@ class _TrainingScreenState extends State<TrainingScreen>
                 'keyType': tabKey,
               },
             );
+            if (context.mounted) {
+              _onRefresh(tabKey);
+            }
           },
           child: TrainingListWidget(
             images: item.staffPic,

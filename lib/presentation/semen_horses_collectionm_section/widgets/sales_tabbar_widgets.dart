@@ -76,7 +76,7 @@ Tab _tabItem(String text) {
         text,
         textAlign: TextAlign.center,
         style: TextStyle(
-          fontSize: 13.sp,
+          fontSize: text == 'NATURAL COVERING' ? 11.sp : 13.sp,
           fontWeight: FontWeight.w500,
         ),
       ),

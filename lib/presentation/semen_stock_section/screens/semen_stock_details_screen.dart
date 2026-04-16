@@ -307,7 +307,7 @@ class _SemenStockDetailsScreenState extends State<SemenStockDetailsScreen>
           SizedBox(height: 8.h),
           _buildRow("Canister No.:", item.canisterNo),
           SizedBox(height: 8.h),
-          _buildRow("No. Of Straws:", item.noOfStraws),
+          _buildRow("No. Of Straws:", item.noOfStraws.toString()),
           if (item.date.isEmpty && item.refId.isEmpty) ...[
             SizedBox(height: 8.h),
             Text("DEBUG: ${item.debugDump}",

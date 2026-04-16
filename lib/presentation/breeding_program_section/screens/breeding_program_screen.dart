@@ -141,7 +141,7 @@ class _BreedingProgramScreenState extends State<BreedingProgramScreen> {
                         fontWeight: FontWeight.w400,
                       ),
                       buildsText(
-                        title: provider.totalRecordsTextForType(widget.keyType),
+                        title: 'Total ${provider.itemsForType(widget.keyType).length} records',
                         size: 12.sp,
                         color: Colors.grey,
                         fontWeight: FontWeight.w400,

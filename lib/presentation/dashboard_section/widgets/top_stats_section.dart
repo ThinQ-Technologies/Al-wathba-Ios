@@ -66,9 +66,9 @@ class TopStatsSection extends StatelessWidget {
             uaeCount: horsesUae,
             franceCount: horsesFrance,
             gradient: const [
-              Color(0xffA7D7F9),
+              Color(0xff099db1),
               //  Color(0xff6DB7F2)
-              Color(0xff2397f3)
+              Color(0xff83f587)
             ],
           ),
         ),
@@ -89,8 +89,9 @@ class TopStatsSection extends StatelessWidget {
                   franceCount: broodmaresFrance,
                   gradient: const [
                     // Color(0xffA44AFF) old one,
-                    Color(0xffeb30db),
-                    Color(0xffD9A7FF),
+                    /*  Color(0xffeb30db),
+                    Color(0xffD9A7FF), */
+                    Color(0xffFFD194), Color(0xffFFB347)
                   ],
                 ),
               ),
@@ -106,7 +107,12 @@ class TopStatsSection extends StatelessWidget {
                   total: studStallions,
                   uaeCount: studStallionsUae,
                   franceCount: studStallionsFrance,
-                  gradient: const [Color(0xffFFD194), Color(0xffFFB347)],
+                  gradient: const [
+                    /*  Color(0xffFFD194), Color(0xffFFB347) */
+                    Color(0xffA7D7F9),
+                    //  Color(0xff6DB7F2)
+                    Color(0xff2397f3)
+                  ],
                 ),
               ),
             ),
@@ -127,7 +133,12 @@ class TopStatsSection extends StatelessWidget {
                   total: training,
                   uaeCount: trainingUae,
                   franceCount: trainingFrance,
-                  gradient: const [Color(0xffFFB3A7), Color(0xffFF6F61)],
+                  gradient: const [
+                    /*     Color(0xffFFB3A7), Color(0xffFF6F61) */
+                    Color(0xffD9A7FF),
+                    //  Color(0xffA44AFF)
+                    Color(0xff9e2ab1)
+                  ],
                 ),
               ),
             ),
@@ -143,9 +154,11 @@ class TopStatsSection extends StatelessWidget {
                   uaeCount: foaledUae,
                   franceCount: foaledFrance,
                   gradient: const [
-                    Color(0xffD9A7FF),
+                    /*  Color(0xffD9A7FF),
                     //  Color(0xffA44AFF)
-                    Color(0xff9e2ab1)
+                    Color(0xff9e2ab1) */
+                    Color(0xffFFB3A7),
+                    Color(0xffFF6F61)
                   ],
                 ),
               ),

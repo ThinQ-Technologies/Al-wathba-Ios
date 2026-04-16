@@ -151,6 +151,9 @@ class HorseListProvider extends ChangeNotifier {
       for (final e in list) {
         if (e is Map) {
           final mapStr = e.cast<String, dynamic>();
+
+          if (mapStr['output'] == 'Empty') continue;
+
           final item = HorseListItemModel.fromJson(mapStr);
           // Only add valid valid horses that have a name or an id.
           // This prevents empty blank cards from showing up when the API returns an empty structure.

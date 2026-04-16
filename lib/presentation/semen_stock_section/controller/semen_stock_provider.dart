@@ -66,12 +66,12 @@ class SemenStockDetailsItem {
 
   String get noOfStraws {
     for (var k in [
-      'no_of_straws',
+      'noofStraws',
       'NoOfStraws',
       'noOfStraws',
       'qty',
       'straws',
-      'noofstraws',
+      'no_of_straws',
       'Straws'
     ]) {
       if (rawData[k] != null && rawData[k].toString().isNotEmpty)

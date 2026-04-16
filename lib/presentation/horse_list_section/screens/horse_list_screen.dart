@@ -141,6 +141,7 @@ class _HorseListScreenState extends State<HorseListScreen>
                           fontWeight: FontWeight.w400),
                       buildsText(
                           title:
+                          
                               "Total ${provider.horsesForTab(currentTabKey, keyType: widget.keyType).length} records",
                           size: 12.sp,
                           color: Colors.grey,

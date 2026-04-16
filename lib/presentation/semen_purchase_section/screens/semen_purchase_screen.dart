@@ -132,7 +132,7 @@ class _SemenPurchaseScreenState extends State<SemenPurchaseScreen> {
                         fontWeight: FontWeight.w400,
                       ),
                       buildsText(
-                        title: provider.totalRecordsTextForType(_keyType),
+                        title: 'Total ${provider.itemsForType(_keyType).length} records',
                         size: 12.sp,
                         color: Colors.grey,
                         fontWeight: FontWeight.w400,

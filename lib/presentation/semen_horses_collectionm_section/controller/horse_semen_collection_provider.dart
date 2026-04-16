@@ -103,24 +103,40 @@ class HorseSemenCollectionProvider extends ChangeNotifier {
         return;
       }
 
-      final items = decoded
-          .map<HorseSemenCollectionItemModel>(
-              (e) => HorseSemenCollectionItemModel.fromJson(e))
-          .toList();
+      final List list = decoded.cast<dynamic>();
+      String extractedListedInfo = 'All Locations';
+      String extractedTotalRecords = 'Total 0 records';
+
+      if (list.isNotEmpty) {
+        final first = list.first;
+        if (first is Map) {
+          extractedListedInfo = first['listedInfo']?.toString().trim() ?? 'All Locations';
+          extractedTotalRecords = first['totalrecords']?.toString().trim() ?? 'Total 0 records';
+          if (extractedListedInfo.isEmpty) extractedListedInfo = 'All Locations';
+        }
+      }
+
+      final items = <HorseSemenCollectionItemModel>[];
+      for (final e in list) {
+        if (e is Map) {
+          final mapStr = e.cast<String, dynamic>();
+          final outputVal = mapStr['output']?.toString().trim().toLowerCase();
+          if (outputVal == 'empty' || outputVal == 'empty data') {
+            continue;
+          }
+
+          final item = HorseSemenCollectionItemModel.fromJson(mapStr);
+          final hName = item.horseName.trim().toLowerCase();
+          if (hName.isNotEmpty && hName != 'null') {
+            items.add(item);
+          }
+        }
+      }
+
+      _tabListedInfo[cacheKey] = extractedListedInfo;
+      _tabTotalRecordsText[cacheKey] = items.isEmpty ? 'Total 0 records' : extractedTotalRecords;
 
       _tabItems[cacheKey] = items;
-      if (items.isNotEmpty) {
-        _tabListedInfo[cacheKey] = items.first.listedInfo.trim().isEmpty
-            ? 'All Locations'
-            : items.first.listedInfo;
-        _tabTotalRecordsText[cacheKey] =
-            items.first.totalRecordsText.trim().isEmpty
-                ? 'Total ${items.length} records'
-                : items.first.totalRecordsText;
-      } else {
-        _tabListedInfo[cacheKey] = 'All Locations';
-        _tabTotalRecordsText[cacheKey] = 'Total 0 records';
-      }
 
       _tabLoading[cacheKey] = false;
       notifyListeners();

@@ -32,7 +32,6 @@ class RaceProvider extends ChangeNotifier {
     String? keyId,
   }) async {
     try {
-      
       isLoading = true;
       errorMessage = null;
       currentSearch = searchValue ?? currentSearch;
@@ -54,7 +53,7 @@ class RaceProvider extends ChangeNotifier {
           'key_id': currentKeyId,
         },
       );
-
+      log('res: $res');
       if (res is! Response) {
         errorMessage = (res is Map && res['message'] != null)
             ? res['message'].toString()
@@ -68,6 +67,15 @@ class RaceProvider extends ChangeNotifier {
       final dynamic decoded = raw is String ? jsonDecode(raw) : raw;
 
       if (decoded is! List) {
+        if (decoded is Map) {
+          races = [];
+          listedInfo = 'All Tracks';
+          totalRecordsText = 'Total 0 records';
+          isLoading = false;
+          errorMessage = null;
+          notifyListeners();
+          return;
+        }
         errorMessage = 'Invalid response format';
         isLoading = false;
         notifyListeners();
@@ -75,22 +83,25 @@ class RaceProvider extends ChangeNotifier {
       }
 
       final List<RaceModel> items = [];
-      for (final e in decoded.cast<dynamic>()) {
-        if (e is Map<String, dynamic>) {
-          items.add(RaceModel.fromJson(e));
-        } else if (e is Map) {
-          items.add(RaceModel.fromJson(e.cast<String, dynamic>()));
-        }
-      }
-
-      races = items;
-      if (items.isNotEmpty) {
-        listedInfo = items.first.listedInfo;
-        totalRecordsText = items.first.totalRecordsText;
+      if (decoded.isNotEmpty) {
+        final firstMap = decoded.first is Map ? decoded.first as Map : {};
+        listedInfo = (firstMap['listedInfo'] ?? 'All Tracks').toString();
+        totalRecordsText = (firstMap['totalrecords'] ?? 'Total 0 records').toString();
       } else {
         listedInfo = 'All Tracks';
         totalRecordsText = 'Total 0 records';
       }
+
+      for (final e in decoded.cast<dynamic>()) {
+        if (e is Map) {
+          final map = e.cast<String, dynamic>();
+          if (map['output'] != 'Empty') {
+            items.add(RaceModel.fromJson(map));
+          }
+        }
+      }
+
+      races = items;
 
       isLoading = false;
       notifyListeners();

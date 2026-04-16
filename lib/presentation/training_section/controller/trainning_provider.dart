@@ -53,6 +53,11 @@ class TrainningProvider extends ChangeNotifier {
   String? filterError;
   List<TrainerLocationItem> locations = [];
 
+  void setManualFilterName(String tabKey, String name) {
+    _tabListedInfo[tabKey] = name;
+    notifyListeners();
+  }
+
   Future<void> fetchTrainers(
     String tabKey, {
     bool forceRefresh = false,
@@ -118,22 +123,28 @@ class TrainningProvider extends ChangeNotifier {
 
       bool hasTotalRecords = false;
 
+      if (list.isNotEmpty) {
+        final firstMap = list.first is Map ? list.first as Map : {};
+        final info = (firstMap['listedInfo'] ?? '').toString();
+        final total = (firstMap['totalrecords'] ?? '').toString();
+
+        if (info.isNotEmpty) _tabListedInfo[tabKey] = info;
+        if (total.isNotEmpty) {
+          _tabTotalRecordsText[tabKey] = total;
+          hasTotalRecords = true;
+        }
+      }
+
       for (final e in list) {
         if (e is Map) {
-          final info = (e['listedInfo'] ?? '').toString();
-          final total = (e['totalrecords'] ?? '').toString();
+          final map = e.cast<String, dynamic>();
+          if (map['output'] == 'Empty') continue;
 
-          if (info.isNotEmpty) _tabListedInfo[tabKey] = info;
-          if (total.isNotEmpty) {
-            _tabTotalRecordsText[tabKey] = total;
-            hasTotalRecords = true;
-          }
-
-          final empId = (e['empid'] ?? '').toString();
-          final empName = (e['employeeName'] ?? '').toString();
+          final empId = (map['empid'] ?? '').toString();
+          final empName = (map['employeeName'] ?? '').toString();
 
           if (empId.isNotEmpty || empName.isNotEmpty) {
-            items.add(TrainerListItem.fromJson(e.cast<String, dynamic>()));
+            items.add(TrainerListItem.fromJson(map));
           }
         }
       }

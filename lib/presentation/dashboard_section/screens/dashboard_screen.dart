@@ -1,6 +1,7 @@
 import 'package:alwathba_ios_app/core/routes/route_names.dart';
 import 'package:alwathba_ios_app/core/utils/custom_text.dart';
 import 'package:alwathba_ios_app/core/utils/spacing.dart';
+import 'package:alwathba_ios_app/core/utils/extensions.dart';
 import 'package:alwathba_ios_app/presentation/dashboard_section/provider/dashboard_provider.dart';
 import 'package:alwathba_ios_app/presentation/dashboard_section/widgets/breeding_donut_chart.dart';
 import 'package:alwathba_ios_app/presentation/dashboard_section/widgets/dashboard_shimmer_widgets.dart';
@@ -41,13 +42,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            SizedBox(
-              height: 80.h,
-              child: StickyHeaderWidget(),
-            ),
+      body: Column(
+        children: [
+          const StickyHeaderWidget(),
             Expanded(
               child: FutureBuilder(
                 future: _future,
@@ -74,8 +71,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           physics: const AlwaysScrollableScrollPhysics(
                             parent: BouncingScrollPhysics(), // iOS feel
                           ),
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 13.w, vertical: 7.h),
+                          padding: EdgeInsets.only(
+                            left: 13.w,
+                            right: 13.w,
+                            top: 7.h,
+                            bottom: 20.h + MediaQuery.of(context).padding.bottom,
+                          ),
                           children: [
                             TopStatsSection(
                               horses:
@@ -185,7 +186,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                     child: StatCard(
                                         title: '',
                                         value:
-                                            '${data.dashboard?.semenCollection}',
+                                            '${data.dashboard?.semenCollection ?? 0}'.withCommas,
                                         color: Color(0xffF1E39B)),
                                   ),
                                 ),
@@ -199,7 +200,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                     child: StatCard(
                                         title: '',
                                         value:
-                                            '${data.dashboard?.semenSale ?? 0}',
+                                            '${data.dashboard?.semenSale ?? 0}'.withCommas,
                                         color: Color(0xffE4C9F5)),
                                   ),
                                 ),
@@ -213,7 +214,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                     child: StatCard(
                                         title: '',
                                         value:
-                                            '${data.dashboard?.semenPurchase ?? 0}',
+                                            '${data.dashboard?.semenPurchase ?? 0}'.withCommas,
                                         color: Color(0xffF1D3B3)),
                                   ),
                                 ),
@@ -227,7 +228,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                     child: StatCard(
                                         title: '',
                                         value:
-                                            '${data.dashboard?.semenTransfer ?? 0}',
+                                            '${data.dashboard?.semenTransfer ?? 0}'.withCommas,
                                         color: Color(0xffCFE9FA)),
                                   ),
                                 ),
@@ -275,7 +276,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
           ],
         ),
-      ),
     );
   }
 }
