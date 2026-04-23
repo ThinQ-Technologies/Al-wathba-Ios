@@ -1,7 +1,7 @@
 import 'package:alwathba_ios_app/core/routes/route_names.dart';
 import 'package:alwathba_ios_app/core/utils/custom_text.dart';
 import 'package:alwathba_ios_app/core/utils/spacing.dart';
-import 'package:alwathba_ios_app/presentation/login_section/controller/login_controller.dart';
+import 'package:alwathba_ios_app/presentation/dashboard_section/provider/dashboard_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -116,10 +116,10 @@ class StickyHeaderWidget extends StatelessWidget {
 
           /// NAME + ROLE (FIXED HERE 🔥)
           Expanded(
-            child: Consumer<LoginProvider>(
+            child: Consumer<DashboardProvider>(
               builder: (context, data, child) {
                 final name = data.staffName ?? "";
-                final role = data.staffRole ?? "Managing Director";
+                final role = data.staffRole ?? "";
 
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

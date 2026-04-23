@@ -27,6 +27,7 @@ class DashboardProvider extends ChangeNotifier {
   staffDetails() async {
     staffName = await storage.read(key: "staffName");
     staffRole = await storage.read(key: "staffRole");
+    notifyListeners();
   }
 
   Future<DashboardResponse?> getHomeData() async {
@@ -41,7 +42,7 @@ class DashboardProvider extends ChangeNotifier {
           },
         ),
       );
-      await staffDetails();
+      // await staffDetails();
 
       log('STATUS: ${response.statusCode}');
       log('TYPE: ${response.data.runtimeType}');

@@ -44,6 +44,7 @@ class HorseSalesTabs extends StatelessWidget {
             indicatorSize: TabBarIndicatorSize.label,
             indicatorPadding: EdgeInsets.symmetric(vertical: 4.h),
             padding: EdgeInsets.all(0),
+            labelPadding: EdgeInsets.zero,
             indicator: BoxDecoration(
               color: const Color(0xff0B3D2E),
               borderRadius: BorderRadius.circular(30.r),
@@ -68,16 +69,19 @@ Tab _tabItem(String text) {
   return Tab(
     child: Padding(
       padding: EdgeInsets.symmetric(
-        horizontal:
-            text == 'NATURAL COVERING' ? 12.w : 16.w, // ✅ reduced padding
+        horizontal: text == 'NATURAL COVERING' ? 6.w : 16.w,
         vertical: 8.h,
       ),
-      child: Text(
-        text,
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          fontSize: text == 'NATURAL COVERING' ? 11.sp : 13.sp,
-          fontWeight: FontWeight.w500,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          text,
+          maxLines: 1,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontSize: text == 'NATURAL COVERING' ? 11.sp : 13.sp,
+            fontWeight: FontWeight.w500,
+          ),
         ),
       ),
     ),
