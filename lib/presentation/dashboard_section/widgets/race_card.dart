@@ -49,29 +49,38 @@ class RaceCard extends StatelessWidget {
           Padding(
             padding: EdgeInsets.only(right: 10.w),
             child: Row(
-               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
                   'Total Race',
                   style: TextStyle(
-                      fontFamily: 'open sans', fontWeight: FontWeight.w400),
+                      fontFamily: 'open sans', fontWeight: FontWeight.w500),
                 ),
-                Text(totalRace.withCommas),
+                Text(
+                  totalRace.withCommas,
+                  style: TextStyle(
+                      fontFamily: 'open sans', fontWeight: FontWeight.w500),
+                ),
                 // Spacing.widthB(10)
               ],
             ),
           ),
+          Spacing.heightB(10),
           Padding(
             padding: EdgeInsets.only(right: 10.w),
             child: Row(
-               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
                   'Winners',
                   style: TextStyle(
-                      fontFamily: 'open sans', fontWeight: FontWeight.w400),
+                      fontFamily: 'open sans', fontWeight: FontWeight.w500),
                 ),
-                Text(winners.withCommas),
+                Text(
+                  winners.withCommas,
+                  style: TextStyle(
+                      fontFamily: 'open sans', fontWeight: FontWeight.w500),
+                ),
                 // Spacing.widthB(10)
               ],
             ),
@@ -82,7 +91,8 @@ class RaceCard extends StatelessWidget {
               Expanded(
                 flex: 1,
                 child: Container(
-                  padding: EdgeInsets.all(10.w),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.h),
                   decoration: BoxDecoration(
                     color: Colors.green.shade100,
                     borderRadius: BorderRadius.circular(15.r),
@@ -109,7 +119,8 @@ class RaceCard extends StatelessWidget {
               Expanded(
                 flex: 1,
                 child: Container(
-                  padding: EdgeInsets.all(10.w),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 12.w, vertical: 7.h),
                   decoration: BoxDecoration(
                     color: Colors.red.shade100,
                     borderRadius: BorderRadius.circular(15.r),

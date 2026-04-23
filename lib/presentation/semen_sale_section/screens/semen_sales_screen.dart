@@ -2,6 +2,7 @@ import 'package:alwathba_ios_app/core/constants/app_colors.dart';
 import 'package:alwathba_ios_app/core/utils/appbar_custom_widget.dart';
 import 'package:alwathba_ios_app/core/utils/custom_text.dart';
 import 'package:alwathba_ios_app/core/utils/semen_filter_dialogue.dart';
+import 'package:alwathba_ios_app/core/utils/spacing.dart';
 import 'package:alwathba_ios_app/presentation/semen_sale_section/controller/semen_management_provider.dart';
 import 'package:alwathba_ios_app/presentation/horse_list_section/widgets/horse_tabbar_widget.dart';
 import 'package:alwathba_ios_app/presentation/semen_sale_section/widgets/semen_management_card.dart';
@@ -61,13 +62,14 @@ class _SemenSalesScreenState extends State<SemenSalesScreen> {
             color: AppColors.white,
             child: Column(
               children: [
-                Padding(
+                /*  Padding(
                   padding: EdgeInsets.symmetric(horizontal: 14.w),
                   child: Divider(
                     color: AppColors.grey,
                     thickness: 3,
                   ),
-                ),
+                ), */
+                Spacing.heightB(10),
 
                 /// SEARCH BAR
                 HorseSearchBar(
@@ -132,7 +134,8 @@ class _SemenSalesScreenState extends State<SemenSalesScreen> {
                         fontWeight: FontWeight.w400,
                       ),
                       buildsText(
-                        title: 'Total ${provider.itemsForType(_keyType).length} records',
+                        title:
+                            'Total ${provider.itemsForType(_keyType).length} records',
                         size: 12.sp,
                         color: Colors.grey,
                         fontWeight: FontWeight.w400,

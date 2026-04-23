@@ -87,8 +87,12 @@ class StickyHeaderWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 90.h,
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
+      padding: EdgeInsets.only(
+        top: MediaQuery.of(context).padding.top + 14.h,
+        bottom: 16.h,
+        left: 16.w,
+        right: 16.w,
+      ),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(16.sp),
@@ -98,83 +102,80 @@ class StickyHeaderWidget extends StatelessWidget {
           colors: [Color(0xff0B3D2E), Color(0xff1E6F52)],
         ),
       ),
-      child: Column(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Spacing.heightB(30),
-          Row(
-            children: [
-              /// PROFILE IMAGE
-              CircleAvatar(
-                radius: 22.r,
-                backgroundColor: Colors.white,
-                backgroundImage: const AssetImage('assets/images/app_icon.png'),
-              ),
+          /// PROFILE IMAGE
+          CircleAvatar(
+            radius: 22.r,
+            backgroundColor: Colors.white,
+            backgroundImage: const AssetImage('assets/images/app_icon.png'),
+          ),
 
-              SizedBox(width: 12.w),
+          SizedBox(width: 12.w),
 
-              /// NAME + ROLE (FIXED HERE 🔥)
-              Expanded(
-                child: Consumer<LoginProvider>(
-                  builder: (context, data, child) {
-                    final name = data.staffName ?? "";
-                    final role = data.staffRole ?? "Managing Director";
+          /// NAME + ROLE (FIXED HERE 🔥)
+          Expanded(
+            child: Consumer<LoginProvider>(
+              builder: (context, data, child) {
+                final name = data.staffName ?? "";
+                final role = data.staffRole ?? "Managing Director";
 
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        /// NAME (NO BREAK)
-                        Tooltip(
-                          message: name,
-                          child: Text(
-                            name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    /// NAME (NO BREAK)
+                    Tooltip(
+                      message: name,
+                      child: Text(
+                        name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.bold,
                         ),
+                      ),
+                    ),
 
-                        SizedBox(height: 2.h),
+                    SizedBox(height: 2.h),
 
-                        /// ROLE
-                        Text(
-                          role,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: Colors.white70,
-                            fontSize: 11.sp,
-                          ),
-                        ),
-                      ],
-                    );
-                  },
-                ),
+                    /// ROLE
+                    Text(
+                      role,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: Colors.white70,
+                        fontSize: 11.sp,
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
+
+          SizedBox(width: 8.w),
+
+          /// LOGOUT BUTTON
+          GestureDetector(
+            onTap: () => _showLogoutDialog(context),
+            child: Container(
+              padding: EdgeInsets.all(8.w),
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                shape: BoxShape.circle,
               ),
-
-              SizedBox(width: 8.w),
-
-              /// LOGOUT BUTTON
-              GestureDetector(
-                onTap: () => _showLogoutDialog(context),
-                child: Container(
-                  padding: EdgeInsets.all(8.w),
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    Icons.power_settings_new,
-                    color: Colors.black,
-                    size: 20.sp,
-                  ),
-                ),
+              child: Icon(
+                Icons.power_settings_new,
+                color: Colors.black,
+                size: 20.sp,
               ),
-            ],
+            ),
           ),
         ],
       ),

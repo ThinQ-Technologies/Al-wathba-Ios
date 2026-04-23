@@ -7,6 +7,7 @@ import 'package:alwathba_ios_app/data/model_classes/dashboard_model/dashboard_mo
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 class DashboardProvider extends ChangeNotifier {
@@ -18,10 +19,18 @@ class DashboardProvider extends ChangeNotifier {
 
   DashboardResponse? dashboard;
   bool isLoading = false;
+  FlutterSecureStorage storage = FlutterSecureStorage();
+
+  var staffName;
+  var staffRole;
+
+  staffDetails() async {
+    staffName = await storage.read(key: "staffName");
+    staffRole = await storage.read(key: "staffRole");
+  }
 
   Future<DashboardResponse?> getHomeData() async {
     final dio = Dio();
-
     try {
       final response = await dio.get(
         'https://aws.radiusstables.com/androidiosFphpV1/homeDashboard.php',
@@ -32,6 +41,7 @@ class DashboardProvider extends ChangeNotifier {
           },
         ),
       );
+      await staffDetails();
 
       log('STATUS: ${response.statusCode}');
       log('TYPE: ${response.data.runtimeType}');

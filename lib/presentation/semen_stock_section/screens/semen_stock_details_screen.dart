@@ -118,14 +118,14 @@ class _SemenStockDetailsScreenState extends State<SemenStockDetailsScreen>
                   ],
                 ),
                 const SizedBox(height: 5),
-                Padding(
+                /*  Padding(
                   padding: EdgeInsets.symmetric(horizontal: 1.w),
                   child: Divider(
                     color: AppColors.grey,
                     // height: ,
                     thickness: 2,
                   ),
-                ),
+                ), */
               ],
             ),
           ),
